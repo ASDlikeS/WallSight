@@ -1,0 +1,205 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{87EC9575-3392-4501-A0FA-0F511D0307F7}|WallSight\\WallSight.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\wallsight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87EC9575-3392-4501-A0FA-0F511D0307F7}|WallSight\\WallSight.csproj|solutionrelative:wallsight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\startsys\\autostart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\startsys\\autostart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\detection\\environmentdetector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\detection\\environmentdetector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\network\\sender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\network\\sender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\skinchecker.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\skinchecker.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\core\\telegramgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\core\\telegramgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\core\\steamgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\core\\steamgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\core\\discordgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\core\\discordgrabber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\core\\collector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\core\\collector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|c:\\users\\\u043D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\skinchecker\\skinchecker\\utils\\findpatternutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3AF91A6-5CCC-0C49-BBFC-06B3425DD065}|SkinChecker\\SkinChecker.csproj|solutionrelative:skinchecker\\utils\\findpatternutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\WallSight\\Program.cs",
+              "RelativeDocumentMoniker": "WallSight\\Program.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\WallSight\\Program.cs",
+              "RelativeToolTip": "WallSight\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-20T09:27:04.68Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Collector.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\Collector.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Core\\Collector.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\Collector.cs",
+              "RelativeToolTip": "SkinChecker\\Core\\Collector.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T11:34:00.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DiscordGrabber.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\DiscordGrabber.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Core\\DiscordGrabber.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\DiscordGrabber.cs",
+              "RelativeToolTip": "SkinChecker\\Core\\DiscordGrabber.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T09:25:03.753Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Program.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Program.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Program.cs",
+              "RelativeToolTip": "SkinChecker\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-03T08:45:48.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EnvironmentDetector.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Detection\\EnvironmentDetector.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Detection\\EnvironmentDetector.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Detection\\EnvironmentDetector.cs",
+              "RelativeToolTip": "SkinChecker\\Detection\\EnvironmentDetector.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-03T07:07:02.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Sender.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Network\\Sender.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Network\\Sender.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Network\\Sender.cs",
+              "RelativeToolTip": "SkinChecker\\Network\\Sender.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T12:34:40.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SkinChecker.csproj",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\SkinChecker.csproj",
+              "RelativeDocumentMoniker": "SkinChecker\\SkinChecker.csproj",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\SkinChecker.csproj",
+              "RelativeToolTip": "SkinChecker\\SkinChecker.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-08-18T12:45:00.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AutoStart.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\StartSys\\AutoStart.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\StartSys\\AutoStart.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\StartSys\\AutoStart.cs",
+              "RelativeToolTip": "SkinChecker\\StartSys\\AutoStart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-20T07:36:04.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TelegramGrabber.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\TelegramGrabber.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Core\\TelegramGrabber.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\TelegramGrabber.cs",
+              "RelativeToolTip": "SkinChecker\\Core\\TelegramGrabber.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAYwDoAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T05:31:36.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SteamGrabber.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\SteamGrabber.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Core\\SteamGrabber.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Core\\SteamGrabber.cs",
+              "RelativeToolTip": "SkinChecker\\Core\\SteamGrabber.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T08:57:54.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FindPatternUtil.cs",
+              "DocumentMoniker": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Utils\\FindPatternUtil.cs",
+              "RelativeDocumentMoniker": "SkinChecker\\Utils\\FindPatternUtil.cs",
+              "ToolTip": "C:\\Users\\\u041D\u0438\u043A\u0438\u0442\u0430\\source\\repos\\SkinChecker\\SkinChecker\\Utils\\FindPatternUtil.cs",
+              "RelativeToolTip": "SkinChecker\\Utils\\FindPatternUtil.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T11:49:27.589Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

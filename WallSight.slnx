@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="WallSight.Core/WallSight.Core.csproj" Id="89cbd263-9214-4f36-a0ce-921e38ade2b3" />
+  <Project Path="WallSight.Loader/WallSight.Loader.csproj" Id="04286ab1-baeb-4c5d-85a9-23d5bd1a1b61" />
+  <Project Path="WallSight.Setup/WallSight.Setup.csproj" Id="d5c658cf-1640-4193-bb39-11c6550d65ce" />
+  <Project Path="WallSight.Stealer/WallSight.Stealer.csproj" Id="cf375e50-c9a3-45c9-8abd-78d777d4371b" />
+</Solution>
