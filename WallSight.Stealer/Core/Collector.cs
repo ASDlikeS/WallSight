@@ -21,7 +21,7 @@
     public record YandexLoginData(
         string Url,
         string Username,
-        string Password,
+        string? Password,
         DateTime? Created = null
     );
 

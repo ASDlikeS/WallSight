@@ -65,7 +65,6 @@ public static class HandleHelper
 
         IntPtr currentProcess = NativeMethods.GetCurrentProcess();
 
-        // Собираем PID браузеров, чтобы не перебирать все 40k+ handles
         var browserPids = new HashSet<uint>();
         foreach (var p in Process.GetProcesses())
         {

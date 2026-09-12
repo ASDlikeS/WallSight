@@ -44,10 +44,12 @@ public static class BrowserGrabberCore
         }
     }
 
-    public static byte[]? GetMasterKeyV20(string exePath, string profilePath)
+    public static byte[]? GetMasterKeyV20(string exePath, string localState)
     {
-        // TODO: реализовать получение ключа через app-bound encryption (v20)
-        throw new NotImplementedException("v20 master key extraction is not implemented.");
+        if (!File.Exists(localState))
+        {
+            throw new FileNotFoundException($"Local State in {exePath} not found!");
+        }
     }
 
     public static string FindBrowserExePath(string browserName)

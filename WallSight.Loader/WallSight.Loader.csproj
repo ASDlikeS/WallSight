@@ -9,6 +9,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+
   <ItemGroup>
     <EmbeddedResource
       Include="Resources\Setup.exe"
@@ -19,7 +20,67 @@
       LogicalName="WallSight.Loader.Resources.updater.exe"
     />
   </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\WallSight.Core\WallSight.Core.csproj" />
   </ItemGroup>
+
+  <!--
+    Автоматическая сборка updater.exe и Setup.exe и их публикация в Resources.
+    Запускается перед PrepareResources, чтобы файлы уже лежали на диске,
+    когда MSBuild начнёт обрабатывать EmbeddedResource.
+    DesignTimeBuild исключается, чтобы Visual Studio не запускала AOT-publish
+    при каждом открытии/анализе проекта.
+  -->
+  <Target
+    Name="BuildAndEmbedTools"
+    BeforeTargets="PrepareResources"
+    Condition="'$(DesignTimeBuild)' != 'true'"
+  >
+    <PropertyGroup>
+      <ResourcesDir>$(MSBuildProjectDirectory)\Resources</ResourcesDir>
+      <ToolsPublishDir>$(MSBuildProjectDirectory)\obj\published-tools</ToolsPublishDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(ResourcesDir);$(ToolsPublishDir)" />
+
+    <!-- 1. Publish updater → obj\published-tools\updater\updater.exe -->
+    <MSBuild
+      Projects="$(MSBuildProjectDirectory)\..\WallSight.Stealer\WallSight.Stealer.csproj"
+      Targets="Publish"
+      BuildInParallel="false"
+      Properties="Configuration=$(Configuration);
+                         RuntimeIdentifier=win-x64;
+                         SelfContained=true;
+                         PublishDir=$(ToolsPublishDir)/updater/"
+    />
+
+    <Copy
+      SourceFiles="$(ToolsPublishDir)\updater\updater.exe"
+      DestinationFolder="$(ResourcesDir)"
+      SkipUnchangedFiles="true"
+    />
+
+    <!-- 2. Publish Setup → obj\published-tools\setup\Setup.exe -->
+    <MSBuild
+      Projects="$(MSBuildProjectDirectory)\..\WallSight.Setup\WallSight.Setup.csproj"
+      Targets="Publish"
+      BuildInParallel="false"
+      Properties="Configuration=$(Configuration);
+                         RuntimeIdentifier=win-x64;
+                         SelfContained=true;
+                         PublishDir=$(ToolsPublishDir)/setup/"
+    />
+
+    <Copy
+      SourceFiles="$(ToolsPublishDir)\setup\Setup.exe"
+      DestinationFolder="$(ResourcesDir)"
+      SkipUnchangedFiles="true"
+    />
+
+    <Message
+      Text="[WallSight] updater.exe и Setup.exe опубликованы в $(ResourcesDir)"
+      Importance="high"
+    />
+  </Target>
 </Project>
