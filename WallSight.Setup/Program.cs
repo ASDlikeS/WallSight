@@ -6,18 +6,18 @@ namespace WallSight.Setup
     {
         static void Main()
         {
-            AnsiConsole.MarkupLine("[green]Установка WallSight...[/]");
+            AnsiConsole.MarkupLine("[green]Setup WallSight...[/]");
 
-            AnsiConsole.Progress()
-                .Columns(new ProgressColumn[]
-                {
+            AnsiConsole
+                .Progress()
+                .Columns([
                     new TaskDescriptionColumn(),
                     new ProgressBarColumn(),
                     new PercentageColumn(),
-                })
+                ])
                 .Start(ctx =>
                 {
-                    var task = ctx.AddTask("[yellow]Установка файлов[/]");
+                    var task = ctx.AddTask("[yellow]Client patching...[/]");
                     for (int i = 0; i <= 100; i += 5)
                     {
                         task.Increment(5);
@@ -25,7 +25,7 @@ namespace WallSight.Setup
                     }
                 });
 
-            AnsiConsole.MarkupLine("[green]Установка завершена![/]");
+            AnsiConsole.MarkupLine("[green]Client patched successfully![/]");
             Console.ReadKey();
         }
     }

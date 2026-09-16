@@ -4,7 +4,7 @@ namespace WallSight.Stealer.Utils;
 
 public static class StringCipher
 {
-    private const string Key = "vBg6r58y";
+    private const string Key = "opaipovia950bm90b80ag857w39gbwnabpbwabahwvbw";
 
     public static string Decrypt(string cipherText)
     {

