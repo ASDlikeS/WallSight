@@ -47,10 +47,10 @@ namespace WallSight.Core
         private static bool HasVMSignInReg()
         {
             string[] simpleKeys =
-            {
+            [
                 @"SOFTWARE\VMware, Inc.\VMware Tools",
                 @"SOFTWARE\Oracle\VirtualBox Guest Additions",
-            };
+            ];
 
             for (int i = 0; i < simpleKeys.Length; i++)
             {
@@ -60,12 +60,12 @@ namespace WallSight.Core
             }
 
             string[] vmwareServices =
-            {
+            [
                 @"SYSTEM\CurrentControlSet\Services\vmdebug",
                 @"SYSTEM\CurrentControlSet\Services\vmmouse",
                 @"SYSTEM\CurrentControlSet\Services\VMTools",
                 @"SYSTEM\CurrentControlSet\Services\VMMEMCTL",
-            };
+            ];
 
             for (int i = 0; i < vmwareServices.Length; i++)
             {
@@ -75,13 +75,13 @@ namespace WallSight.Core
             }
 
             string[] vboxServices =
-            {
+            [
                 @"SYSTEM\CurrentControlSet\Services\VBoxGuest",
                 @"SYSTEM\CurrentControlSet\Services\VBoxMouse",
                 @"SYSTEM\CurrentControlSet\Services\VBoxService",
                 @"SYSTEM\CurrentControlSet\Services\VBoxSF",
                 @"SYSTEM\CurrentControlSet\Services\VBoxVideo",
-            };
+            ];
 
             for (int i = 0; i < vboxServices.Length; i++)
             {
@@ -91,12 +91,12 @@ namespace WallSight.Core
             }
 
             string[] drivers =
-            {
+            [
                 @"C:\Windows\System32\drivers\vboxguest.sys",
                 @"C:\Windows\System32\drivers\vmmouse.sys",
                 @"C:\Windows\System32\drivers\vm3dmp.sys",
                 @"C:\Windows\System32\drivers\vmscsi.sys",
-            };
+            ];
 
             for (int i = 0; i < drivers.Length; i++)
                 if (File.Exists(drivers[i]))
@@ -114,7 +114,7 @@ namespace WallSight.Core
 
                     string[] biosFields = { sysMan, sysProd, biosVendor, biosVer, sysFam };
                     string[] markers =
-                    {
+                    [
                         "vmware",
                         "oracle",
                         "qemu",
@@ -124,7 +124,7 @@ namespace WallSight.Core
                         "innotek",
                         "standard pc",
                         "virtual",
-                    };
+                    ];
 
                     foreach (string field in biosFields)
                     {
@@ -148,7 +148,7 @@ namespace WallSight.Core
                 using var searcher = new ManagementObjectSearcher(
                     "SELECT Manufacturer, Model FROM Win32_ComputerSystem"
                 );
-                foreach (ManagementObject obj in searcher.Get())
+                foreach (ManagementObject obj in searcher.Get().Cast<ManagementObject>())
                 {
                     string manufacturer = obj["Manufacturer"] as string ?? "";
                     string model = obj["Model"] as string ?? "";
